@@ -8,45 +8,131 @@
     body { font-family: -apple-system, sans-serif; max-width: 680px;
            margin: 40px auto; padding: 0 20px; color: #111; line-height: 1.7; }
     h1 { color: #FF6B35; } h2 { margin-top: 32px; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+    th, td { text-align: left; padding: 8px 12px; border: 1px solid #ddd; }
+    th { background: #f7f7f7; }
   </style>
    </head>
    <body>
       <h1>PassStore — Privacy Policy</h1>
-      <p><strong>Last updated:</strong> February 2026</p>
+      <p><strong>Last updated:</strong> March 2026</p>
 
       <h2>Overview</h2>
-      <p>PassStore is a local-only password manager. All data is stored
-         exclusively
-         on your device. No information is ever transmitted to any server.</p>
+      <p>PassStore is a privacy-first password manager. All data is stored
+         locally on your device using strong encryption. PassStore does not use
+         cloud servers, user accounts, or remote databases. When optional
+         features like Desktop Sync are enabled, data travels only over your
+         local Wi-Fi network and is end-to-end encrypted.</p>
 
       <h2>Data We Collect</h2>
       <p><strong>None.</strong> PassStore does not collect, store, or transmit
-         any
-         personal data. There are no analytics, no crash reporting, and no
-         third-party SDKs that phone home.</p>
+         any personal data to external servers. There are no analytics, no crash
+         reporting, and no third-party SDKs that phone home.</p>
 
       <h2>Data Stored on Your Device</h2>
       <p>Passwords, card details, and notes you enter are stored locally using
          AES-256 encryption via the device's secure storage. This data never
-         leaves your device unless you explicitly export a backup.</p>
+         leaves your device unless you explicitly use the Export or Desktop Sync
+         features.</p>
 
       <h2>Biometric Authentication</h2>
       <p>PassStore uses Face ID / fingerprint / device PIN to unlock the app.
          Biometric data is handled entirely by your device's operating system
          and is never accessible to PassStore.</p>
 
+      <h2>System Autofill (iOS &amp; Android)</h2>
+      <p>PassStore can act as your device's system autofill provider, allowing
+         you to fill passwords directly into apps and browsers from the
+         keyboard.</p>
+      <ul>
+         <li><strong>iOS:</strong> Uses the iOS Credential Provider Extension.
+            Credentials are shared between the app and the extension through a
+            secure, sandboxed App Group on your device.</li>
+         <li><strong>Android:</strong> Uses the Android AutofillService
+            framework. Credentials are provided on demand when a login form is
+            detected.</li>
+      </ul>
+      <p>All autofill data stays on your device. No credentials are sent to any
+         server.</p>
+
+      <h2>Card Scanning (Camera &amp; OCR)</h2>
+      <p>PassStore can use your device camera to scan credit or debit cards.
+         The card image is processed entirely on-device using local OCR to
+         extract the card number, expiry date, and cardholder name. No images
+         or extracted data are transmitted off your device. The camera is only
+         activated when you explicitly open the card scanner.</p>
+
+      <h2>Desktop Sync &amp; Browser Extension</h2>
+      <p>PassStore offers an optional Desktop Sync feature that lets you
+         autofill passwords on your desktop browser using the PassStore browser
+         extension.</p>
+      <ul>
+         <li>Communication happens <strong>only over your local Wi-Fi
+            network</strong> (LAN) — no data is sent over the internet.</li>
+         <li>All messages are <strong>AES-256 encrypted</strong> end-to-end
+            using a key established during pairing (via QR code or 6-digit
+            code).</li>
+         <li>Each credential request requires <strong>explicit approval</strong>
+            on your phone (unless you temporarily trust the device for that
+            domain, up to 1 hour).</li>
+         <li>Credentials are held <strong>in memory only</strong> on the desktop
+            and are never written to disk by the browser extension.</li>
+         <li>Connection details stored by the extension (device IP, pairing key,
+            timestamp) are cleared when you disconnect or uninstall.</li>
+      </ul>
+
       <h2>Backup &amp; Export</h2>
       <p>When you use the Export feature, an encrypted backup file is created
-         and
-         shared via your device's native share sheet. You control where it goes.
-         PassStore does not receive or store a copy.</p>
+         and shared via your device's native share sheet. You control where it
+         goes. PassStore does not receive or store a copy.</p>
+
+      <h2>Permissions Explained</h2>
+      <table>
+         <tr>
+            <th>Permission</th>
+            <th>Why It's Needed</th>
+         </tr>
+         <tr>
+            <td>Camera</td>
+            <td>Scan credit/debit cards to extract card details via on-device
+               OCR</td>
+         </tr>
+         <tr>
+            <td>Biometrics</td>
+            <td>Authenticate you via Face ID, fingerprint, or device PIN</td>
+         </tr>
+         <tr>
+            <td>Local Network / Wi-Fi State</td>
+            <td>Enable Desktop Sync to communicate with the browser extension
+               over your LAN</td>
+         </tr>
+         <tr>
+            <td>Internet</td>
+            <td>Required by the OS for local network socket communication
+               (no external connections are made)</td>
+         </tr>
+      </table>
 
       <h2>Clipboard</h2>
       <p>When you copy a password or card number, it is placed in your device
          clipboard. PassStore does not log or transmit copied content.</p>
 
+      <h2>Third-Party Services</h2>
+      <p>PassStore uses <strong>no</strong> third-party services, analytics,
+         tracking, or telemetry — in both the mobile app and the browser
+         extension.</p>
+
+      <h2>Children's Privacy</h2>
+      <p>PassStore does not knowingly collect information from children under
+         13.</p>
+
+      <h2>Changes to This Policy</h2>
+      <p>Updates to this policy will be posted on this page with a revised
+         date. Continued use of the app after changes constitutes
+         acceptance.</p>
+
       <h2>Contact</h2>
       <p>Questions? Email: <a
-            href="dontag.np1999@email.com">dontag.np1999@email.com</a></p>
+            href="mailto:dontag.np1999@email.com">dontag.np1999@email.com</a></p>
    </body>
 </html>
